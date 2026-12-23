@@ -25,7 +25,7 @@ REPARENTTO camera render
 POSHPRSCALE camera 11 7 3 52 0 0 1 1 1
 LOAD_CLASSIC_CHAR classicChar
 REPARENTTO classicChar render
-POS classicChar 0 0 0 
+POS classicChar 0 0 0
 HPR classicChar 0 0 0
 POS localToon 0 0 0
 HPR localToon 0 0 0
@@ -136,7 +136,7 @@ WAIT 0.6574
 LOOP_ANIM npc 'neutral' 1
 LOCAL_CHAT_CONFIRM npc QuestScript101_7 "CFReversed" tomDialogue_07
 # Make it look like the client has no inventory. Since the toon.dc
-# specifies that the user really does have 1 of each item, we will 
+# specifies that the user really does have 1 of each item, we will
 # just put on a show for the client of not having any items then
 # handing them out.
 SET_INVENTORY 4 0 0
@@ -191,8 +191,9 @@ SET_INVENTORY_DETAIL 0
 POSHPRSCALE inventory 0 0 0 0 0 0 1 1 1
 OBSCURE_LAFFMETER 0
 SHOW laffMeter
-POS laffMeter -1.18 0 -0.87
+POS laffMeter 0.15, 0, 0.13
 SCALE laffMeter 0.075 0.075 0.075
+WRTREPARENTTO laffMeter aspect2d
 LERP_POS laffMeter -0.25 0 -0.15 1
 LERP_SCALE laffMeter 0.2 0.2 0.2 0.6
 WAIT 1.0833
@@ -237,7 +238,8 @@ FUNCTION npc "normalEyes"
 FUNCTION npc "blinkEyes"
 LAFFMETER 15 15
 WAIT 0.5
-LERP_POS laffMeter -1.18 0 -0.87 0.6
+WRTREPARENTTO laffMeter a2dBottomLeft
+LERP_POS laffMeter 0.15, 0, 0.13 0.6
 LERP_SCALE laffMeter 0.075 0.075 0.075 0.6
 PLAY_ANIM npc "right-hand-start" -2
 WAIT 1.0625
@@ -274,7 +276,8 @@ UPON_TIMEOUT LOOP_ANIM npc "neutral"
 UPON_TIMEOUT HIDE inventory
 UPON_TIMEOUT SET_INVENTORY_DETAIL 0
 UPON_TIMEOUT SHOW laffMeter
-UPON_TIMEOUT POS laffMeter -1.18 0 -0.87
+UPON_TIMEOUT REPARENTTO laffMeter a2dBottomLeft
+UPON_TIMEOUT POS laffMeter 0.15, 0, 0.13
 UPON_TIMEOUT SCALE laffMeter 0.075 0.075 0.075
 UPON_TIMEOUT POSHPRSCALE inventory 0 0 0 0 0 0 1 1 1
 POS localToon 0.776 14.6 0
@@ -299,15 +302,17 @@ SET_MUSIC_VOLUME 0.4 activityMusic 0.5 0.7
 LOCAL_CHAT_CONFIRM npc QuestScript110_1 harryDialogue_01
 OBSCURE_BOOK 0
 SHOW bookOpenButton
+REPARENTTO bookOpenButton aspect2d
 POS bookOpenButton 0 0 0
 SCALE bookOpenButton 0.5 0.5 0.5
 LERP_COLOR_SCALE bookOpenButton 1 1 1 0 1 1 1 1 0.5
 WAIT 1.5
-LERP_POS bookOpenButton 1.175 0 -0.83 1
+WRTREPARENTTO bookOpenButton a2dBottomRight
+LERP_POS bookOpenButton -0.158 0 0.170 1
 LERP_SCALE bookOpenButton 0.305 0.305 0.305 1
 WAIT 1
 LOCAL_CHAT_CONFIRM npc QuestScript110_2 harryDialogue_02
-ARROWS_ON 0.92 -0.89 0 1.22 -0.64 90
+ARROWS_ON a2dBottomRight -0.413 0.11 0 -0.113 0.36 90
 LOCAL_CHAT_PERSIST npc QuestScript110_3 harryDialogue_03
 WAIT_EVENT "enterStickerBook"
 ARROWS_OFF
@@ -318,7 +323,7 @@ CLEAR_CHAT npc
 WAIT 0.5
 TOON_HEAD npc -0.2 -0.45 1
 LOCAL_CHAT_CONFIRM npc QuestScript110_4 harryDialogue_04
-ARROWS_ON 0.85 -0.75 -90 0.85 -0.75 -90
+ARROWS_ON aspect2d 0.85 -0.75 -90 0.85 -0.75 -90
 SHOW bookNextArrow
 LOCAL_CHAT_PERSIST npc QuestScript110_5 harryDialogue_05
 WAIT_EVENT "stickerBookPageChange-3"
@@ -328,7 +333,7 @@ ARROWS_OFF
 CLEAR_CHAT npc
 WAIT 0.5
 LOCAL_CHAT_CONFIRM npc QuestScript110_6 harryDialogue_06
-ARROWS_ON 0.85 -0.75 -90 0.85 -0.75 -90
+ARROWS_ON aspect2d 0.85 -0.75 -90 0.85 -0.75 -90
 SHOW bookNextArrow
 LOCAL_CHAT_PERSIST npc QuestScript110_7 harryDialogue_07
 WAIT_EVENT "stickerBookPageChange-4"
@@ -340,7 +345,7 @@ LOCAL_CHAT_CONFIRM npc QuestScript110_8 harryDialogue_08
 LOCAL_CHAT_CONFIRM npc QuestScript110_9 harryDialogue_09
 LOCAL_CHAT_PERSIST npc QuestScript110_10 harryDialogue_10
 ENABLE_CLOSE_BOOK
-ARROWS_ON 0.92 -0.89 0 1.22 -0.64 90
+ARROWS_ON a2dBottomRight -0.413 0.11 0 -0.113 0.36 90
 WAIT_EVENT "exitStickerBook"
 ARROWS_OFF
 TOON_HEAD npc 0 0 0
@@ -354,7 +359,8 @@ UPON_TIMEOUT OBSCURE_BOOK 0
 UPON_TIMEOUT ARROWS_OFF
 UPON_TIMEOUT HIDE_BOOK
 UPON_TIMEOUT COLOR_SCALE bookOpenButton 1 1 1 1
-UPON_TIMEOUT POS bookOpenButton 1.175 0 -0.83
+UPON_TIMEOUT REPARENTTO bookOpenButton a2dBottomRight
+UPON_TIMEOUT POS bookOpenButton -0.158 0 0.170
 UPON_TIMEOUT SCALE bookOpenButton 0.305 0.305 0.305
 UPON_TIMEOUT TOON_HEAD npc 0 0 0
 UPON_TIMEOUT SHOW bookOpenButton
@@ -377,9 +383,9 @@ POS camera 0.0 6.0 4.0
 HPR camera 180.0 0.0 0.0
 SET_MUSIC_VOLUME 0.4 music 0.5 0.8
 LOCAL_CHAT_CONFIRM npc QuestScriptTutorialBlocker_1 blockerDialogue_01
-WAIT 0.8 
+WAIT 0.8
 LOCAL_CHAT_CONFIRM npc QuestScriptTutorialBlocker_2 blockerDialogue_02
-WAIT 0.8 
+WAIT 0.8
 POS camera -5.0 -9.0 6.0
 HPR camera -25.0 -10.0 0.0
 POS localToon 203.8 18.64 -0.475
@@ -388,14 +394,16 @@ SHOW localToon
 LOCAL_CHAT_CONFIRM npc QuestScriptTutorialBlocker_3 blockerDialogue_03
 OBSCURE_CHAT 1 0
 SHOW chatScButton
+REPARENTTO chatScButton aspect2d
 POS chatScButton -0.3 0 -0.1
 SCALE chatScButton 2.0 2.0 2.0
 LERP_COLOR_SCALE chatScButton 1 1 1 0 1 1 1 1 0.5
 WAIT 0.5
-LERP_POS chatScButton -1.129 0 0.928 0.6
+WRTREPARENTTO chatScButton a2dTopLeft
+LERP_POS chatScButton 0.204 0 -0.072 0.6
 LERP_SCALE chatScButton 1.179 1.179 1.179 0.6
-WAIT 0.6 
-ARROWS_ON -0.92 0.91 180 -1.12 0.74 -90 
+WAIT 0.6
+ARROWS_ON a2dTopLeft 0.413 -0.089 180 0.213 -0.26 -90
 LOCAL_CHAT_PERSIST npc QuestScriptTutorialBlocker_4 blockerDialogue_04
 WAIT_EVENT "enterSpeedChat"
 ARROWS_OFF
@@ -407,15 +415,17 @@ CLEAR_CHAT localToon
 REPARENTTO camera localToon
 LOCAL_CHAT_CONFIRM npc QuestScriptTutorialBlocker_5 "CFReversed" blockerDialogue_05a blockerDialogue_05b
 LOCAL_CHAT_CONFIRM npc QuestScriptTutorialBlocker_6 "CFReversed" blockerDialogue_06
-OBSCURE_CHAT 0 0 
+OBSCURE_CHAT 0 0
 SHOW chatNormalButton
+REPARENTTO chatNormalButton aspect2d
 POS chatNormalButton -0.3 0 -0.1
 SCALE chatNormalButton 2.0 2.0 2.0
 LERP_COLOR_SCALE chatNormalButton 1 1 1 0 1 1 1 1 0.5
 WAIT 0.5
-LERP_POS chatNormalButton -1.2647 0 0.928 0.6
+WRTREPARENTTO chatNormalButton a2dTopLeft
+LERP_POS chatNormalButton 0.0686, 0 -0.072 0.6
 LERP_SCALE chatNormalButton 1.179 1.179 1.179 0.6
-WAIT 0.6 
+WAIT 0.6
 LOCAL_CHAT_CONFIRM npc QuestScriptTutorialBlocker_7 "CFReversed" blockerDialogue_07
 LOCAL_CHAT_CONFIRM npc QuestScriptTutorialBlocker_8 1 "CFReversed" blockerDialogue_08
 SET_MUSIC_VOLUME 0.8 music 1.0 0.4
@@ -423,8 +433,8 @@ LOOP_ANIM npc "walk"
 LERP_HPR npc 270 0 0 0.5
 WAIT 0.5
 LOOP_ANIM npc "run"
-LERP_POS npc 217.4 18.81 -0.475 0.75 
-LERP_HPR npc 240 0 0 0.75 
+LERP_POS npc 217.4 18.81 -0.475 0.75
+LERP_HPR npc 240 0 0 0.75
 WAIT 0.75
 LERP_POS npc 222.4 15.0 -0.475 0.35
 LERP_HPR npc 180 0 0 0.35
@@ -434,11 +444,13 @@ WAIT 0.75
 REPARENTTO npc hidden
 FREE_LOCALTOON
 UPON_TIMEOUT ARROWS_OFF
-UPON_TIMEOUT POS chatScButton -1.129 0 0.928
-UPON_TIMEOUT SCALE chatScButton 1.179 1.179 1.179 
-UPON_TIMEOUT POS chatNormalButton -1.2647 0 0.928
-UPON_TIMEOUT SCALE chatNormalButton 1.179 1.179 1.179 
-UPON_TIMEOUT OBSCURE_CHAT 0 0 
+UPON_TIMEOUT REPARENTTO chatScButton a2dTopLeft
+UPON_TIMEOUT POS chatScButton 0.204 0 -0.072
+UPON_TIMEOUT SCALE chatScButton 1.179 1.179 1.179
+UPON_TIMEOUT REPARENTTO chatNormalButton a2dTopLeft
+UPON_TIMEOUT POS chatNormalButton 0.0686, 0 -0.072
+UPON_TIMEOUT SCALE chatNormalButton 1.179 1.179 1.179
+UPON_TIMEOUT OBSCURE_CHAT 0 0
 UPON_TIMEOUT REPARENTTO camera localToon
 FINISH_QUEST_MOVIE
 
@@ -457,11 +469,11 @@ WAIT .7
 SHOW inventory
 LOCAL_CHAT_CONFIRM npc QuestScriptGagShop_1a
 ## here's your jb jar
-#ARROWS_ON -1.22 0.09 0 -.93 -.2 -90 
+#ARROWS_ON -1.22 0.09 0 -.93 -.2 -90
 #LOCAL_CHAT_CONFIRM npc QuestScriptGagShop_2
 #ARROWS_OFF
 # try buying a gag
-ARROWS_ON -0.19 0.04 180 -0.4 0.26 90
+ARROWS_ON aspect2d -0.19 0.04 180 -0.4 0.26 90
 LOCAL_CHAT_PERSIST npc QuestScriptGagShop_3
 SEND_EVENT "enableGagPanel"
 WAIT_EVENT "inventory-selection"
@@ -563,7 +575,7 @@ FINISH_QUEST_MOVIE
 
 ID quest_assign_150
 CHAT_CONFIRM npc QuestScript150_1
-ARROWS_ON  1.05 0.51 -120 1.05 0.51 -120
+ARROWS_ON a2dTopRight -0.283 -0.49 -120 -0.283 -0.49 -120
 SHOW_FRIENDS_LIST
 CHAT_CONFIRM npc QuestScript150_2
 ARROWS_OFF
